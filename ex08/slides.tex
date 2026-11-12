@@ -1,0 +1,187 @@
+%Please use LuaLaTeX or XeLaTeX
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[ngerman]{babel}
+\usepackage{ragged2e}
+
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+\definecolor{lightgreen}{RGB}{230,245,232}
+\definecolor{lightred}{RGB}{255,200,200}
+\definecolor{lightgrey}{RGB}{240,240,240}
+
+\definecolor{ethblue}{RGB}{32, 91, 174}
+\definecolor{mygrey}{RGB}{175, 175, 175}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ethblue,
+  linkcolor=ethblue,
+  citecolor=ethblue
+}
+
+\title{Theoretische Informatik}
+% \date[ABC 2021]{24. Sep 2026}
+\date[]{12. Nov 2026}
+\author{Olivér Kovács}
+% \institute{Organizational Unit\\can spread over 2 lines}
+
+\usetheme{eth}
+
+\colorlet{titlefgcolor}{ETHBlue}
+\colorlet{accentcolor}{ETHRed}
+
+\begin{document}
+
+%\def\titlefigure{elements/title-page-image}		% Default image
+%\def\titlefigure{elements/title-page-image-43}	% Use this for 4:3 presentations
+
+\titleframe
+
+% \tocframe
+
+% \section{Layout}
+
+\begin{frame}{Midterm}
+    \textbf{Task 5 (a)}
+    
+    \vspace{1em}
+
+    Sei \(L\) eine reguläre Sprache über \(\{a, b\}\).
+    Welche der folgenden Aussagen gelten immer?
+    
+    \vspace{1em}
+
+    \begin{enumerate}
+        \item
+            Sei \(n_0 \in \mathbb N\), so dass das Pumping Lemma für \(L\) mit der Konstante \(n_0\) hält.
+            Dann existiert ein \(w \in L\) mit \(|w| > n_0\).
+        \item \(L \cdot L^R\) ist regulär.
+        \item Falls \(|L| \ge 2\), kann \(L\) partitioniert werden als
+            \(L = L_1 \cup L_2\), so dass \(L_1 \neq L_2\), \(L_1 \neq \varnothing \neq L_2\),
+            und \(L_1\), \(L_2\) regulär sind.
+        \item Falls \(L\) unendlich ist, existiert eine nichtreguläre Sprache \(L_1 \subseteq L\).
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Midterm}
+    \textbf{Task 5 (b)}
+
+    \vspace{1em}
+    
+    Sei \(L \subseteq \{a, b\}^*\) nichtregulär.
+    Sind die folgenden Sprachen immer, manchmal, oder nie regulär?
+    
+    \vspace{1em}
+
+    \begin{enumerate}
+        \item \(L_1 = L \cap \{a\}^*\)
+        \item \(L_2 = L \cdot L^C\)
+        \item \(L_3 = L \cdot L^R\)
+        \item \(L_4 = \{ww \mid w \in L\}\) wobei \(L \subseteq \{a\}^*, L\) regulär.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Midterm}
+    \textbf{Task 7}
+    
+    \vspace{1em}
+
+    Welche der folgenden Aussagen gelten für alle \(L_1 \subseteq L_2 \subseteq \{0, 1\}^*\)?
+
+    \vspace{1em}
+
+    \begin{enumerate}
+        \item \(L_1\) rekursiv \(\implies L_2\) rekursiv
+        \item \(L_2\) rekursiv \(\implies L_1\) rekursiv
+        \item \(L_2\) endlich \(\implies L_1^C\) rekursiv
+        \item \(L_1\) rekursiv \(\implies L_1^C\) rekursiv
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Semantisch nichttrivale Entscheidungsprobleme}
+
+    \justifying
+
+    \textbf{Definition 5.7.}
+    Eine Sprache \(L \subseteq \text{KodTM}\) heisst
+    \textit{sematisch nichttriviales Entscheidungsproblem über Turingmaschinen},
+    falls gilt:
+
+    \begin{enumerate}
+        \item \(L \neq \varnothing\),
+        \item \(L \neq \text{KodTM}\), und
+        \item für alle TM \(A\) und \(B\) impliziert \(L(A) = L(B)\), dass
+            \[
+                \text{Kod}(A) \in L \iff \text{Kod}(B) \in L.
+            \]
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Spezifisches Halteproblem}
+    \textbf{Definition.} Sei \(L_{\text{H},\lambda}\) die Sprache
+    \[
+        L_{\text{H},\lambda} = \{\text{Kod}(M) \mid M \text{ hält auf } \lambda\}.
+    \]
+
+    \vspace{1em}
+
+    \textbf{Lemma 5.8.} Es gilt \(L_{\text{H},\lambda} \not\in \mathcal L_{\text{R}}\) .
+
+    \vspace{1em}
+
+    Beweis?
+\end{frame}
+
+\begin{frame}{Der Satz von Rice}
+    \justifying
+
+    \textbf{Satz 5.9 (Satz von Rice).}
+    Jedes semantisch nichttriviale Entscheidungsproblem über Turingmaschinen
+    ist unentscheidbar.
+
+    \vspace{1em}
+
+    Beweis?
+\end{frame}
+
+% \setbeamertemplate{footline}{}
+
+\begin{frame}{Aufgaben}
+    \justifying
+
+    \begin{enumerate}
+        \item
+            \textbf{Aufgabe 1. (WE2)}
+            Zeige \(L_{\text{H}}^C \le_{\text{EE}} L_{\text{all}}\), wobei
+            \[
+                L_{\text{all}} = \{\text{Kod}(M) \mid M \text{ akzeptiert jede Eingabe}\}.
+            \]
+            
+        
+        \item
+            \textbf{Aufgabe 2.}
+            Verwende den Satz von Rice, um \(L_{\lambda + 1} \not\in \mathcal L_{\text{R}}\) zu beweisen,
+            \[
+                L_{\lambda + 1} = \{\text{Kod}(M) \mid
+                \text{TM } M \text{ akzeptiert } \lambda \text{ und mindestens ein anderes Wort}\}.
+            \]
+            
+        \item
+            \textbf{Aufgabe 3.}
+            Sei \(M_{\varnothing}\) eine TM mit \(L(M_{\varnothing}) = \varnothing\), und
+            \(L\) ein semantisch nichttriviales Entscheidungsproblem über TMs, so dass
+            \(\text{Kod}(M_{\varnothing}) \not\in L\).
+            Beweise \(L \not\in \mathcal L_{\text{R}}\) ohne den Satz von Rice zu verwenden.
+    
+        \item
+            \textbf{Aufgabe 4.*}
+            Beweise, dass \(S : \mathbb N_{\ge 2} \to \mathbb N\) nicht total berechenbar ist,
+            \[
+                S(n) = \max \{k \mid \text{TM } M \text{ mit } n \text{ Zuständen hält nach } k \text{ Schritten auf } \lambda\}.
+            \]
+    \end{enumerate}
+\end{frame}
+
+\end{document}
