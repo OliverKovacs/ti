@@ -1,0 +1,204 @@
+%Please use LuaLaTeX or XeLaTeX
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[ngerman]{babel}
+\usepackage{ragged2e}
+
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+\definecolor{lightgreen}{RGB}{230,245,232}
+\definecolor{lightred}{RGB}{255,200,200}
+\definecolor{lightgrey}{RGB}{240,240,240}
+
+\definecolor{ethblue}{RGB}{32, 91, 174}
+\definecolor{mygrey}{RGB}{175, 175, 175}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ethblue,
+  linkcolor=ethblue,
+  citecolor=ethblue
+}
+
+\title{Theoretische Informatik}
+% \date[ABC 2021]{24. Sep 2026}
+\date[]{19. Nov 2026}
+\author{Olivér Kovács}
+% \institute{Organizational Unit\\can spread over 2 lines}
+
+\usetheme{eth}
+
+\colorlet{titlefgcolor}{ETHBlue}
+\colorlet{accentcolor}{ETHRed}
+
+\begin{document}
+
+%\def\titlefigure{elements/title-page-image}		% Default image
+%\def\titlefigure{elements/title-page-image-43}	% Use this for 4:3 presentations
+
+\titleframe
+
+% \tocframe
+
+% \section{Layout}
+
+\begin{frame}{Komplexitätsmaße}
+    \justifying
+
+    \textbf{Definition 6.1.}
+    Sei \(M\) eine MTM die immer hält, \(w \in \Sigma^*\), und \(n \in \mathbb N\).
+    Wir definieren
+    \begin{align*}
+        &\text{Time}_M(w) = \text{Anzahl der Berechnungsschritte von \(M\) auf \(w\)}, \\
+        &\text{Time}_M(n) = \max \{\text{Time}_M(w) \mid w \in \Sigma^n\}.
+    \end{align*}
+\end{frame}
+
+\begin{frame}{Komplexitätsmaße}
+    \justifying
+
+    \textbf{Definition 6.2.}
+    Sei \(M\) eine \(k\)-Band-TM die immer hält,
+    \(C = (q, w, i, i_1, \alpha_i, \ldots, i_k, \alpha_k)\)
+    eine Konfiguration von \(M\), \(w \in \Sigma^*\),
+    sei \(C_1, \ldots, C_l\) die Berechnung von \(M\) auf \(w\),
+    und \(n \in \mathbb N\).
+    Wir definieren
+
+    \begin{align*}
+        &\text{Space}_M(C) = \max \{|\alpha_i \mid i \in \{1, \ldots, k\}\}, \\
+        &\text{Space}_M(w) = \max \{\text{Space}_M(C_i) \mid i \in \{1, \ldots, l\}\}, \\
+        &\text{Space}_M(n) = \max \{\text{Space}_M(w) \mid w \in \Sigma^n\}.
+    \end{align*}
+\end{frame}
+
+\begin{frame}{Speedup Theorem}
+    \justifying
+    
+    \textbf{Lemma 6.1.}
+    Für jede \(k\)-Band-TM \(A\) existiert eine äquivalente 1-Band-TM \(B\)
+    mit
+    \[
+        \text{Space}_B(n) \le \text{Space}_A(n).
+    \]
+
+    \textbf{Aufgabe 6.1.}
+    Für jede TM \(A\) existiert eine äquivalente TM \(B\) mit
+
+    \[
+        \text{Time}_B(n) \le \frac{\text{Time}_A(n)}{2} + 2n.
+    \]
+\end{frame}
+
+\begin{frame}{\(O\)-Notation}
+    \textbf{Aufgabe 6.2}
+    Welche der folgenden Aussagen sind korrekt?
+
+    \vspace{1em}
+
+    % TODO label
+    \begin{enumerate}
+        \item \(2^n \in \Theta(2^{n + \alpha})\) für jede Konstante \(a \in \mathbb N\),
+        \item \(2^{bn} \in \Theta(2^n\) für jede Konstante \(b \in \mathbb N\),
+        \item \(\log_b n \in \Theta(\log_c n)\) für alle reellen Zahlen \(b, c > 1\),
+        \item \((n + 1)! \in O(n!)\),
+        \item \(\log (n!) \in \Theta (n \log n)\).
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Zeit-/Platzkonstruierbarkeit}
+    \textbf{Definition 6.6.}
+    Eine Funktion \(s : \mathbb N \to \mathbb N\) heisst
+    \textit{platzkonstruierbar}, falls eine 1-Band-TM \(M\) existiert, so dass
+
+    \begin{enumerate}
+        \item \(\text{Space}_M(n) \le s(n)\) für alle \(n \in \mathbb N\) und
+        \item für jede Eingabe \(0^n\) generiert \(M\) das Wort \(0^{s(n)}\) und akzeptiert.
+    \end{enumerate}
+
+    \vspace{1em}
+
+    Eine Funktion \(s : \mathbb N \to \mathbb N\) heisst
+    \textit{zeitkonstruierbar}, falls eine MTM \(M\) existiert, so dass
+
+    \begin{enumerate}
+        \item \(\text{Time}_M(n) \in O(t(n))\) und
+        \item für jede Eingabe \(0^n\) generiert \(M\) das Wort \(0^{s(n)}\) und akzeptiert.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Komplexitätsklassen}
+    \textbf{Definition 6.5.}
+    Für jede Funktion \(f : \mathbb N \to \mathbb R^+\) definieren wir
+
+    \begin{align*}
+        \text{TIME}(f) &= \{L(B) \mid A \text{ ist eine MTM mit Time}_B(n) \in O(f(n))\}, \\
+        \text{SPACE}(f) &= \{L(B) \mid A \text{ ist eine MTM mit Space}_B(n) \in O(f(n))\}, \\
+        \text{DLOG} &= \text{SPACE}(\log n), \\
+        \text{P} &= \bigcup_{c \in \mathbb N} \text{TIME}(n^c), \\
+        \text{PSPACE} &= \bigcup_{c \in \mathbb N} \text{SPACE}(n^c), \\
+        \text{EXPTIME} &= \bigcup_{c \in \mathbb N} \text{TIME}(2^{n^c}). \\
+    \end{align*}
+\end{frame}
+
+\begin{frame}{Komplexitätsklassen}
+    \textbf{Definition 6.8.}
+    Für jede Funktion \(f : \mathbb N \to \mathbb R^+\) definieren wir
+
+    \begin{align*}
+        \text{NTIME}(f) &= \{L(B) \mid A \text{ ist eine NMTM mit Time}_B(n) \in O(f(n))\}, \\
+        \text{NSPACE}(f) &= \{L(B) \mid A \text{ ist eine NMTM mit Space}_B(n) \in O(f(n))\}, \\
+        \text{NLOG} &= \text{NSPACE}(\log n), \\
+        \text{NP} &= \bigcup_{c \in \mathbb N} \text{NTIME}(n^c), \\
+        \text{NPSPACE} &= \bigcup_{c \in \mathbb N} \text{NSPACE}(n^c), \\
+    \end{align*}
+\end{frame}
+
+\begin{frame}{Komplexitätsklassenhierarchie}
+
+    Fundamentale Komplexitätsklassenhierarchie der sequentiellen
+    Berechnungen:
+
+    \[
+        \text{DLOG}
+        \subseteq \text{NLOG}
+        \stackrel{(6.6)}{\subseteq} \text{P}
+        \subseteq \text{NP}
+        \stackrel{(6.5)}{\subseteq} \text{PSPACE}
+        \stackrel{(6.7)}{=} \text{NPSPACE}
+        \stackrel{(6.6)}{\subseteq} \text{EXPTIME}.
+    \]
+
+    \vspace{1em}
+
+    Wir wissen ausserdem dass \(\text{P} \subsetneq \text{EXPTIME}\) und
+    \(\text{DLOG} \subsetneq \text{PSPACE}\).
+\end{frame}
+
+% \setbeamertemplate{footline}{}
+
+% \begin{frame}{Aufgaben}
+%     \justifying
+% 
+%     \begin{enumerate}
+%         \item
+%             \textbf{Aufgabe 1.}
+%             Beweise, dass \(\lceil \sqrt n \rceil^c\) und \(2^n\) für jedes
+%             \(c \in \mathbb N - \{0\}\) platzkonstruierbar sind.
+% 
+%         \item
+%             \textbf{Aufgabe 2.}
+%             Beweise, dass \(c \cdot n\), \(2^n\), und \(c^n\) für jedes
+%             \(c \in \mathbb N - \{0, 1\}\) zeitkonstruierbar sind.
+%             Was, falls \(c \in \{0, 1\}\)?
+% 
+%         \item
+%             \textbf{Aufgabe 3.}
+%             Beweise, dass falls \(f(n)\) und \(g(n)\) platzkonstruierbar
+%             (zeitkonstruierbar) sind, auch \(f(n) \cdot g(n)\)
+%             platzkonstruierbar (zeitkonstruierbar) ist.
+%     \end{enumerate}
+% \end{frame}
+
+\end{document}
