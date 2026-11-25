@@ -1,0 +1,184 @@
+%Please use LuaLaTeX or XeLaTeX
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[ngerman]{babel}
+\usepackage{ragged2e}
+
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+\definecolor{lightgreen}{RGB}{230,245,232}
+\definecolor{lightred}{RGB}{255,200,200}
+\definecolor{lightgrey}{RGB}{240,240,240}
+
+\definecolor{ethblue}{RGB}{32, 91, 174}
+\definecolor{mygrey}{RGB}{175, 175, 175}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ethblue,
+  linkcolor=ethblue,
+  citecolor=ethblue
+}
+
+\title{Theoretische Informatik}
+% \date[ABC 2021]{24. Sep 2026}
+\date[]{26. Nov 2026}
+\author{Matthias Roshardt}
+% \institute{Organizational Unit\\can spread over 2 lines}
+
+\usetheme{eth}
+
+\colorlet{titlefgcolor}{ETHBlue}
+\colorlet{accentcolor}{ETHRed}
+
+\begin{document}
+
+%\def\titlefigure{elements/title-page-image}		% Default image
+%\def\titlefigure{elements/title-page-image-43}	% Use this for 4:3 presentations
+
+\titleframe
+
+% \tocframe
+
+% \section{Layout}
+
+\begin{frame}{Fragen}
+    Gibt es Fragen zum Blatt/Quiz?
+\end{frame}
+
+\begin{frame}{Komplexitätsklassenhierarchie (Wiederholung)}
+
+    Fundamentale Komplexitätsklassenhierarchie der sequentiellen
+    Berechnungen:
+
+    \[
+        \text{DLOG}
+        \subseteq \text{NLOG}
+        \stackrel{(6.6)}{\subseteq} \text{P}
+        \subseteq \text{NP}
+        \stackrel{(6.5)}{\subseteq} \text{PSPACE}
+        \stackrel{(6.7)}{=} \text{NPSPACE}
+        \stackrel{(6.6)}{\subseteq} \text{EXPTIME}.
+    \]
+
+    \vspace{1em}
+
+    Wir wissen ausserdem dass \(\text{P} \subsetneq \text{EXPTIME}\) und
+    \(\text{DLOG} \subsetneq \text{PSPACE}\).
+\end{frame}
+
+\begin{frame}{NP und Beweisverifikation}
+
+    Andere Sichtweise:
+    NP sind Entscheidungsprobleme,
+    die sich in Polynomzeit \textit{verifizieren} lassen.
+
+    \vspace{1em}
+
+    Beispiel: SAT
+\end{frame}
+
+\begin{frame}{\(p\)-Verifizierer}
+    \textbf{Definition 6.9.}
+    Sei \(L\) eine Sprache und \(p : \mathbb N \to \mathbb N\)
+    eine Funktion.
+    Wir sagen, dass eine MTM \(A\) ein \(p\)\textit{-Verifizierer
+    für} \(L\) ist, \(V(A) = L\), falls gilt:
+    \begin{enumerate}
+        \item
+            \(\text{Time}_A(w, x) \le p(|w|)\) für jede Eingabe \((w, x)\).
+        \item
+            Für jedes \(w \in L\) existiert ein \(x\), so dass
+            \(|x| \le p(|w|)\) und \((w, x) \in L(A)\).
+        \item
+            Für jedes \(y \not\in L\) gilt
+            \((y, z) \not\in L(A)\) für alle \(z\).
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Die Klasse VP}
+    \textbf{Definition 6.9. (ff.)}
+    Falls \(p(n) \in O(n^k)\) sagen wir, dass \(A\)
+    ein \textit{Polynomialzeit-Verifizierer} ist.
+    Wir definieren die \textit{Klasse der in Polynomialzeit
+    verifizierbaren Sprachen} als
+    \[
+        \text{VP} = \{V(A) \mid A \text{ ist ein Polynomialzeit-Verifizierer}\}.
+    \]
+\end{frame}
+
+\begin{frame}{Die Klasse VP}
+    \textbf{Satz 6.8.}
+    \(\text{VP} = \text{NP}\).
+
+    \vspace{1em}
+
+    Beweisidee?
+\end{frame}
+
+\begin{frame}{Polynomielle Reduktionen}
+
+    \textbf{Definition 6.10.}
+    Seien \(L_1\) und \(L_2\) Sprachen.
+    Wir sagen, dass \(L_1\) \textit{polynomiell auf}
+    \(L_2\) \textit{reduzierbar ist}, \(L_1 \le_p L_2\),
+    falls eine polynomielle TM \(A\) existiert,
+    die für jedes Wort \(x\) ein Wort \(A(x)\) berechnet, so dass
+    \[
+        x \in L_1 \iff A(x) \in L_2.
+    \]
+
+    \(A\) wird eine \textit{polynomielle Reduktion} genannt.
+\end{frame}
+
+\begin{frame}{NP-Vollständigkeit}
+    \textbf{Definition 6.11.}
+    Eine Sprache \(L\) ist \textit{NP-schwer}
+    falls für alle \(L' \in \text{NP}\) gilt
+    \(L' \le_p L\).
+    Eine Sprache \(L\) ist \textit{NP-vollständig}, falls
+    \begin{enumerate}
+        \item \(L \in \text{NP}\) und
+        \item \(L\) NP-schwer ist.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{easy \(P = NP\) beweisen xd}
+    \textbf{Lemma 6.7.}
+    Falls \(L \in \text{P}\) und \(L\) NP-schwer ist,
+    folgt \(\text{P} = \text{NP}\).
+
+    \vspace{1em}
+
+    Beweisidee?
+\end{frame}
+
+\begin{frame}{Satz von Cook}
+    \textbf{Satz 6.9. (Satz von Cook)}
+    SAT ist NP-vollständig.
+\end{frame}
+
+% \setbeamertemplate{footline}{}
+
+\begin{frame}{Aufgaben}
+    \justifying
+
+    \begin{enumerate}
+        \item
+            \textbf{Aufgabe 1.}
+            Beweise Lemma 6.8:
+            Seien \(L_1\) und \(L_2\) Sprachen.
+            Falls \(L_1 \le_p L_2\) und
+            \(L_1\) NP-schwer ist,
+            dann ist auch \(L_2\) NP-schwer.
+        \item
+            \textbf{Aufgabe 2.}
+            Beweise, dass \(\text{3SAT} \le_p \text{SAT}\) und \(\text{SAT} \le_p \text{3SAT}\).
+        \item
+            \textbf{Aufgabe 3.}
+            Beweise, dass \(L_{\text{H}}\) NP-schwer ist.
+    \end{enumerate}
+\end{frame}
+
+\end{document}
