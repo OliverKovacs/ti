@@ -1,0 +1,164 @@
+%Please use LuaLaTeX or XeLaTeX
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[ngerman]{babel}
+\usepackage{ragged2e}
+
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+\definecolor{lightgreen}{RGB}{230,245,232}
+\definecolor{lightred}{RGB}{255,200,200}
+\definecolor{lightgrey}{RGB}{240,240,240}
+
+\definecolor{ethblue}{RGB}{32, 91, 174}
+\definecolor{mygrey}{RGB}{175, 175, 175}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ethblue,
+  linkcolor=ethblue,
+  citecolor=ethblue
+}
+
+\title{Theoretische Informatik}
+% \date[ABC 2021]{24. Sep 2026}
+\date[]{3. Dez 2026}
+\author{Olivér Kovács}
+% \institute{Organizational Unit\\can spread over 2 lines}
+
+\usetheme{eth}
+
+\colorlet{titlefgcolor}{ETHBlue}
+\colorlet{accentcolor}{ETHRed}
+
+\begin{document}
+
+%\def\titlefigure{elements/title-page-image}		% Default image
+%\def\titlefigure{elements/title-page-image-43}	% Use this for 4:3 presentations
+
+\titleframe
+
+% \tocframe
+
+% \section{Layout}
+
+\begin{frame}{Fragen}
+    Gibt es Fragen zum Blatt/Quiz?
+
+    \vspace{3em}
+
+    Der Endterm ist am 13. Dez!
+\end{frame}
+
+\begin{frame}{Grammatiken}
+    \textbf{Definition 10.1.}
+    Eine \textit{Grammatik} \(G\) ist ein 4-Tupel
+    \((\Sigma_N, \Sigma_T, P, S)\), wobei
+    \begin{enumerate}
+        \item \(\Sigma_N\) das \textit{Nichtterminalalphabet},
+        \item \(\Sigma_T\) das \textit{Terminalalphabet},
+        \item \(S \in \Sigma_N\) das \textit{Startsymbol},
+        \item die Relation
+            \(P \subseteq \Sigma^* \Sigma_N \Sigma^* \times \Sigma^*\)
+            wobei \(\Sigma = \Sigma_N \cup \Sigma_T\) die
+            \textit{Menge der Ableitungsregeln} ist.
+            Statt \((\alpha, \beta) \in P\) schreiben wir auch
+            \(\alpha \to_G \beta\).
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Ableitungen}
+    \textbf{Definition 10.1. (ff)}
+    Seien \(\gamma, \delta \in \Sigma\).
+    Dann ist \(\delta\) \textit{aus} \(\gamma\)
+    \textit{in einem Ableitungsschritt in} \(G\)
+    \textit{ableitbar},
+    \[
+        \gamma \Rightarrow_G \delta,
+    \]
+    gdw \(\omega_1, \omega_2 \in \Sigma\) und
+    \((\alpha, \beta) \in P\) existieren, so dass
+    \[
+        \gamma = \omega_1 \alpha \omega_2
+        \quad \text{und} \quad
+        \delta = \omega_1 \beta \omega_2.
+    \]
+\end{frame}
+
+\begin{frame}{Ableitbarkeit}
+    \textbf{Definition 10.1. (ff)}
+    Wir sagen, dass \(\delta\) \textit{aus}  \(\gamma\)
+    \textit{in} \(G\) \textit{ableitbar ist},
+    \[
+        \gamma \Rightarrow_G^* \delta,
+    \]
+    gdw \(\gamma = \delta\); oder ein \(\omega\) existiert, so dass
+    \[
+        \gamma \Rightarrow_G^* \omega
+        \quad \text{und} \quad
+        \omega \Rightarrow_G \delta.
+    \]
+\end{frame}
+
+\begin{frame}{Erzeugte Sprache}
+    \textbf{Definition 10.1. (ff)}
+    Die \textit{von} \(G\) \textit{erzeugte Sprache} ist
+    \[
+        L(G) = \{w \in \Sigma_T^* \mid S \Rightarrow_G^* w\}.
+    \]
+\end{frame}
+
+\begin{frame}{Chomsky-Hierarchie}
+    \textbf{Definition 10.2.}
+    Sei \(G = (\Sigma_N, \Sigma_t, P, S)\) eine Grammatik.
+    \(G\) heisst
+    \begin{enumerate}
+        \setcounter{enumi}{-1}
+        \item
+            \textit{Typ-0-Grammatik},
+        \item
+            \textit{kontextsenitiv} oder \textit{Typ-1-Grammatik}, falls \\
+            für alle \((\alpha, \beta) \in P\) gilt \(|\alpha| \le |\beta|\).
+        \item
+            \textit{kontextfrei} oder \textit{Typ-2-Grammatik}, falls \\
+            für alle \((\alpha, \beta) \in P\) gilt \(\alpha \in \Sigma_N\)
+            und \(\beta \in (\Sigma_N \cup \Sigma_T)^*\).
+        \item
+            \textit{regulär} oder \textit{Typ-3-Grammatik}, falls \\
+            für alle \((\alpha, \beta) \in P\) gilt \(\alpha \in \Sigma_N\)
+            und \(\beta \in (\Sigma_T^* \cdot \Sigma_N) \cup \Sigma_T^*\).
+    \end{enumerate}
+\end{frame}
+
+% \setbeamertemplate{footline}{}
+
+\begin{frame}{Aufgaben}
+
+    \begin{enumerate}
+        \justifying
+        \item
+            \textbf{Aufgabe 1. (WE3)}
+            Wir betrachten allgemeine Boolesche Formeln. Die Sprache TAUTOLOGY enthält genau die
+            Formeln, die unter jeder Belegung ihrer Variablen den Wahrheitswert 1 annehmen. Zwei Boolesche
+            Formeln \(\phi\) und \(\psi\) heissen äquivalent, wenn sie unter jeder Belegung der Variablen, die in
+            mindestens einer der beiden Formeln vorkommen, denselben Wahrheitswert annehmen.
+            Wir definieren
+            \[
+                \text{EQUIV} = \{(\phi, \psi) \mid \phi \text{ und } \psi \text{ sind äquivalente Boolesche Formeln} \}.
+            \]
+            Zeige, dass \(\text{TAUTOLOGY} \le_p \text{EQUIV}\).
+        \item
+            \textbf{Aufgabe 2.}
+            Angenommen \(\text{NP} \neq \text{coNP}\).
+            Zeige, dass dann \(\text{P} \neq \text{NP}\).
+        \item
+            \textbf{Aufgabe 3.}
+            Angenommen \(\text{P} = \text{NP}\).
+            Sei \(L \in \text{P}\) eine nichttriviale Sprache,
+            es gibt also ein \(w \in L\) und \(w' \not\in L\).
+            Zeige, dass \(L\) NP-schwer ist.
+    \end{enumerate}
+\end{frame}
+
+\end{document}
