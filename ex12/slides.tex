@@ -1,0 +1,197 @@
+%Please use LuaLaTeX or XeLaTeX
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[ngerman]{babel}
+\usepackage{ragged2e}
+
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+\definecolor{lightgreen}{RGB}{230,245,232}
+\definecolor{lightred}{RGB}{255,200,200}
+\definecolor{lightgrey}{RGB}{240,240,240}
+
+\definecolor{ethblue}{RGB}{32, 91, 174}
+\definecolor{mygrey}{RGB}{175, 175, 175}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ethblue,
+  linkcolor=ethblue,
+  citecolor=ethblue
+}
+
+\title{Theoretische Informatik}
+% \date[ABC 2021]{24. Sep 2026}
+\date[]{10. Dez 2026}
+\author{Olivér Kovács}
+% \institute{Organizational Unit\\can spread over 2 lines}
+
+\usetheme{eth}
+
+\colorlet{titlefgcolor}{ETHBlue}
+\colorlet{accentcolor}{ETHRed}
+
+\begin{document}
+
+%\def\titlefigure{elements/title-page-image}		% Default image
+%\def\titlefigure{elements/title-page-image-43}	% Use this for 4:3 presentations
+
+\titleframe
+
+% \tocframe
+
+% \section{Layout}
+
+\begin{frame}{Fragen}
+    Gibt es Fragen zum Blatt/Quiz?
+
+    \vspace{3em}
+
+    Der Endterm ist am 11. Dez. (Morgen!!)
+\end{frame}
+
+\begin{frame}{Chomsky-Normalform}
+    \justify
+
+    \textbf{Definition 10.5.}
+    Sei \(G = (\Sigma_N, \Sigma_T, S, P)\) eine
+    kontextfreie Grammatik mit \(\lambda \not\in L(G)\).
+    
+    \vspace{1em}
+    
+    \(G\) ist in \textit{Chomsky-Normalform} gdw jede Regel
+    die Form
+    \begin{enumerate}
+        \item
+            \(A \to BC\) für \(A, B, C \in \Sigma_N\), oder
+        \item
+            \(A \to a\) für \(A \in \Sigma_N\) und \(a \in \Sigma_T\)
+    \end{enumerate}
+    hat.
+    
+    \vspace{1em}
+
+    \textbf{Satz 10.4.}
+    Für jede kontextfreie Grammatik \(G\) mit
+    \(\lambda \not\in L(G)\) existiert eine äquivalente
+    Grammatik in Chomsky-Normalform.
+\end{frame}
+
+\begin{frame}{Greibach-Normalform}
+    \justify
+
+    \textbf{Definition 10.5. (ff)}
+    Sei \(G = (\Sigma_N, \Sigma_T, S, P)\) eine
+    kontextfreie Grammatik mit \(\lambda \not\in L(G)\).
+
+    \vspace{1em}
+
+    \(G\) ist in \textit{Greibach-Normalform} gdw jede Regel
+    die Form
+    \begin{enumerate}
+        \item
+            \(A \to a \alpha\) für \(A \in \Sigma_N\),
+            \(a \in \Sigma_T\) und \(\alpha \in \Sigma_N^*\)
+    \end{enumerate}
+    hat.
+
+    \vspace{1em}
+
+    \textbf{Satz 10.4. (ff)}
+    Für jede kontextfreie Grammatik \(G\) mit
+    \(\lambda \not\in L(G)\) existiert eine äquivalente
+    Grammatik in Greibach-Normalform.
+\end{frame}
+
+\begin{frame}{Pumping-Lemma für kontextfreie Sprachen}
+    Sei \(L\) kontextfrei.
+    Dann existiert eine Konstante \(n_L\),
+    so dass für alle Wörter \(z \in L\) mit \(|z| \ge n_L\)
+    eine Zerlegung \(z = uvwxy\) existiert, so dass
+    \begin{enumerate}
+        \item \(|vx| \ge 1\),
+        \item \(|vwx| \le n_L\), und
+        \item \(\{u v^k w x^k y \mid k \in \mathbb N\} \subseteq L\).
+    \end{enumerate}
+
+    \vspace{2em}
+
+    Beachte \(z \in L\)!!
+\end{frame}
+
+\begin{frame}{Endterm survival guide}
+
+\begin{itemize}
+    \item
+        Schlaft genug
+    \item
+        Stresst euch nicht zu viel
+    \item
+        (Nimmt eine dumme Uhr mit)
+    \item
+        Liest Angaben genau
+    \item
+        Schaut alle Aufgaben an, löst die einfachen zuerst (!)
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Endterm survival guide}
+
+\begin{itemize}
+    \item Garbage check:
+        \begin{itemize}
+            \item Bei R- und EE-Reduktion obligatorisch!
+            \item Bei \(p\)-Reduktion nicht notwendig.
+        \end{itemize}
+    \item Bei \(p\)-Reduktion erwähnen,
+        dass in polynomieller Zeit umsetzbar!
+    \item
+        Übt auch das kontextfreie PL.
+        (War vormals nicht auf Endterm!)
+    \item
+        Wenn keine Minuspunkte auf MC ratet unbedingt!
+\end{itemize}
+
+\end{frame}
+
+% \setbeamertemplate{footline}{}
+
+\begin{frame}{Aufgaben}
+
+    \begin{enumerate}
+        \justifying
+        \item
+            \textbf{Aufgabe 1.}
+            Zeige, dass \(\text{3SAT} \le_p \text{VC}\).
+        \item
+            \textbf{Aufgabe 2.}
+            Sei \(\text{EXAM-SCHEDULING}\) die Sprache
+            \[
+                \{(E, C) \mid \exists (f : E \to \{1, 2, 3\}) :
+                \forall \{x, y\} \in C : f(x) \neq f(y) \ \}.
+            \]
+            Zeige, dass \(\text{EXAM-SCHEDULING} \le_p \text{SAT}\).
+        \item
+            \textbf{Aufgabe 3.}
+            Sei \(L\) die Sprache
+            \[
+                L = \{w \in \{a, b, c\}^*
+                \mid (|w|_a \text{ teilt } |w|_b)
+                \text{ und } (|w|_b \text{ teilt } |w|_c)
+                \text{ und } (|w|_c \neq 0)\}.
+            \]
+            Zeige mit entsprechendem Pumping-Lemma, dass \(L\) nicht kontextfrei ist.
+        \item
+            \textbf{Aufgabe 4. (HS25)}
+            Gebe eine Grammatik mit höchstens 4 Nichtterminale
+            für die Sprache
+
+            \[
+                L = \{ w \in \{ a, b, c \}^* \mid |w|_a = |w|_b = |w|_c \}.
+            \]
+    \end{enumerate}
+\end{frame}
+
+\end{document}
