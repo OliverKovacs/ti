@@ -1,0 +1,112 @@
+%Please use LuaLaTeX or XeLaTeX
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[ngerman]{babel}
+\usepackage{ragged2e}
+
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+\definecolor{lightgreen}{RGB}{230,245,232}
+\definecolor{lightred}{RGB}{255,200,200}
+\definecolor{lightgrey}{RGB}{240,240,240}
+
+\definecolor{ethblue}{RGB}{32, 91, 174}
+\definecolor{mygrey}{RGB}{175, 175, 175}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ethblue,
+  linkcolor=ethblue,
+  citecolor=ethblue
+}
+
+\title{Theoretische Informatik}
+% \date[ABC 2021]{24. Sep 2026}
+\date[]{17. Dez 2026}
+\author{Olivér Kovács}
+% \institute{Organizational Unit\\can spread over 2 lines}
+
+\usetheme{eth}
+
+\colorlet{titlefgcolor}{ETHBlue}
+\colorlet{accentcolor}{ETHRed}
+
+\begin{document}
+
+%\def\titlefigure{elements/title-page-image}		% Default image
+%\def\titlefigure{elements/title-page-image-43}	% Use this for 4:3 presentations
+
+\titleframe
+
+% \tocframe
+
+% \section{Layout}
+
+\begin{frame}{Beweis Satz von Cook}
+    Siehe Vorlesung 11. 12.
+\end{frame}
+
+\begin{frame}{Kolmogorov Komplexität}
+    \textbf{Definition 2.17.} Für jedes Wort \(w \in \{0, 1\}^*\) ist die
+    \textit{Kolmogorov-Komplexität} \(K(w)\) \textit{des Wortes} \(w\)
+    das Minimum über der binären Längen der Pascal-Programme, die \(w\)
+    generieren.
+
+    \vspace{2em}
+    
+    \textbf{Lemma 2.4.} Es existiert eine Konstante \(d\),
+    so dass für jedes \(w \in \{0, 1\}^*\) gilt
+    \[
+        K(w) \le |w| + d.
+    \]
+\end{frame}
+
+\begin{frame}{Nichtregularitätsbeweise mit Kolmogorov}
+    \textbf{Satz 3.1.}
+    Sei \(L \subseteq \{0, 1\}^*\) regulär.
+    Sei \(L_x = \{y \in \{0, 1\}^* \mid xy \in L\}\) für alle \(x \in \{0, 1\}^*\).
+    Dann existiert ein Konstante \(c\), so dass für alle \(x, y \in \{0, 1\}^*\)
+    \[
+        K(y) \le \log_2 (n + 1) + c,
+    \]
+    falls \(y\) das \(n\)-te Wort in \(L_x\) ist.
+\end{frame}
+
+\begin{frame}{Beispiel}
+    \textbf{Aufgabe 6.}
+    Sei \(L = \{w_i \mid i \in \mathbb N\} \subseteq \{0\}^*\) eine
+    unendliche Sprache mit \(|w_{i+1}| > |w_i|\) für alle \(i \in \mathbb N\) und
+    \[
+        |w_{i+1}| - |w_i| \ge \log_2 \log_2 i
+    \]
+    für alle \(i \in \mathbb N - \{0, 1\}\). Zeige, dass \(L\) nicht regulär ist.
+\end{frame}
+
+\begin{frame}{Busy Beaver}
+    \textbf{Definition.} \(BB(n, m)\) ist die maximale Anzahl an
+    Schritten einer haltenden Turingmaschine mit \(n\) Zuständen
+    und einem Alphabet mit \(m\) Buchstaben.
+\end{frame}
+
+\begin{frame}{Chaitinsche Konstante}
+    \textbf{Definition.} Die \textit{chaitinsche Konstante} \(\Omega\) ist definiert als
+    
+    \[
+        \Omega = \sum_{M \text{hält}} 2^{-|\text{Kod}'(M)|} .
+    \]
+
+    Dabei ist \(\text{Kod}'\) eine prefixfreie Kodierung
+    von Turingmachienen.
+\end{frame}
+
+\begin{frame}{Die Komplexitätsklasse \(\exists \mathbb R\)}
+    Probleme der Form \(\exists x_1 \ldots \exists x_n f(x_1, \ldots, x_n)\)
+    für \(x_1, \ldots, x_n \in \mathbb R\).
+
+    \vspace{3em}
+
+    Beispiel: Art gallery problem.
+\end{frame}
+
+\end{document}
